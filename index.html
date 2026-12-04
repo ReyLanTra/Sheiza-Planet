@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  
+  <!-- Primary Meta Tags -->
+  <title>Love Planet For Sheiza</title>
+  <meta name="title" content="Love Planet For Sheiza">
+  <meta name="description" content="A special 3D interactive planet filled with sweet memories, created with love for Martsezha Adhelya Pertiwi .">
+  <meta name="keywords" content="Love Planet, Martsezha Adhelya Pertiwi , Three.js, Interactive 3D, WebGL Planet, Gift Website">
+  <meta name="author" content="Sheiza">
+  <meta name="robots" content="index, follow">
+
+  <!-- Favicon -->
+  <link rel="icon" type="image/png" href="image/image2.jpg">
+  <link rel="apple-touch-icon" href="image/image2.jpg">
+
+  <!-- Open Graph / Facebook / WhatsApp -->
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://foryou-sheiza.vercel.app">
+  <meta property="og:title" content="Love Planet For Sheiza">
+  <meta property="og:description" content="A world shaped with love, created especially for Martsezha Adhelya Pertiwi . Explore this 3D interactive universe!">
+  <meta property="og:image" content="https://foryou-sheiza.vercel.app/image/image2.jpg">
+  <meta property="og:image:secure_url" content="https://foryou-sheiza.vercel.app/image/image2.jpg">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:site_name" content="Love Planet For Sheiza">
+  <meta property="og:locale" content="id_ID">
+
+  <!-- Twitter -->
+  <meta property="twitter:card" content="summary_large_image">
+  <meta property="twitter:url" content="https://foryou-sheiza.vercel.app">
+  <meta property="twitter:title" content="Love Planet For Sheiza">
+  <meta property="twitter:description" content="A world shaped with love, created especially for Martsezha Adhelya Pertiwi . Explore this 3D interactive universe!">
+  <meta property="twitter:image" content="https://foryou-sheiza.vercel.app/image/image2.jpg">
+
+  <!-- Structured Data (JSON-LD) -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebSite",
+    "name": "Love Planet For Sheiza",
+    "url": "https://foryou-sheiza.vercel.app",
+    "description": "A 3D interactive universe created with Three.js",
+    "author": {
+      "@type": "Person",
+      "name": "Sheiza"
+    }
+  }
+  </script>
+
+  <!-- External Stylesheet -->
+  <link rel="stylesheet" href="style.css">
+
+  <!-- Three.js & Libraries -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/loaders/FontLoader.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/geometries/TextGeometry.js"></script>
+</head>
+<body>
+
+  <!-- NAVBAR HEADER & FOOTER
+  <header class="navbar">
+    <img src="image/image2.jpg" alt="Logo" class="navbar-logo">
+    <span class="navbar-title">Love Planet For Sheiza</span>
+  </header>
+
+  <footer class="footer">
+    Created by Sheiza
+  </footer>
+  -->
+
+  <div id="canvas-container"></div>
+
+  <!-- AUDIO BACKSOUND -->
+  <audio id="bg-music" src="backsound.mp3" loop preload="auto"></audio>
+
+  <!-- LOADING OVERLAY -->
+  <div id="loading-screen" class="overlay">
+    <div class="loader-icon-container">
+      <div class="planet-emoji">🪐</div>
+      <div class="spinner-ring"></div>
+    </div>
+    <div class="loading-title">Love Planet</div>
+    <div class="loading-subtitle">A world shaped with love, just for you...</div>
+    <div class="loading-status">Just a moment ✨</div>
+  </div>
+
+  <!-- MODAL FULLSCREEN PHOTO VIEWER -->
+  <div id="photo-viewer-modal">
+    <div class="viewer-controls">
+      <button id="btn-zoom-in" class="viewer-btn" title="Zoom In">🔍+</button>
+      <button id="btn-zoom-out" class="viewer-btn" title="Zoom Out">🔍-</button>
+      <button id="btn-zoom-reset" class="viewer-btn" title="Reset Zoom">🔄</button>
+      <button id="btn-viewer-close" class="viewer-btn viewer-btn-close" title="Tutup">✕</button>
+    </div>
+    <div id="viewer-img-container">
+      <img id="viewer-img" src="" alt="Full Screen Photo">
+    </div>
+  </div>
+
+  <!-- QUESTION MODAL -->
+  <div id="question-modal">
+    <div class="card">
+      <h2>Do you want to see my favorite person?</h2>
+      <div class="button-group">
+        <button id="btn-yes" class="btn btn-yes">Of course 😍</button>
+        <button id="btn-no" class="btn btn-no">No way 😳</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- GUIDE MODAL -->
+  <div id="guide-modal">
+    <div class="guide-card">
+      <button class="close-btn" id="btn-close-guide">✕</button>
+      <div class="guide-title">📌 Petunjuk Singkat</div>
+      
+      <div class="guide-section">
+        <strong>KONTROL DASAR</strong><br>
+        <span class="badge">Mobile</span> Ketuk 3x untuk memutarkan momen kecil ini ✨<br>
+        <span class="badge badge-blue">PC</span> Klik 3x untuk memutarkan momen kecil ini ✨
+      </div>
+
+      <div class="guide-section">
+        <strong>KONTROL KAMERA</strong><br>
+        • Mobile: Geser 1 jari untuk memutar sudut pandang 🪐<br>
+        • PC: Klik & geser untuk memutar sudut pandang 🪐<br>
+        • Cubit 2 Jari / Scroll untuk zoom in & out 🔍
+      </div>
+    </div>
+  </div>
+
+  <!-- External JavaScript -->
+  <script src="script.js"></script>
+</body>
+</html>

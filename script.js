@@ -194,8 +194,8 @@ const customPhotos = [
   'image/image7.jpg',
   'image/image8.jpg',
   'image/image9.jpg',
-  'image/image10.jpg'
-  'image/image11.jpg'
+  'image/image10.jpg',
+  'image/image11.jpg',
   'image/image12.jpg'
 ];
 

@@ -196,7 +196,30 @@ const customPhotos = [
   'image/image9.jpg',
   'image/image10.jpg',
   'image/image11.jpg',
-  'image/image12.jpg'
+  'image/image12.jpg',
+  'image/image13.jpg',
+  'image/image14.jpg',
+  'image/image15.jpg',
+  'image/image16.jpg',
+  'image/image17.jpg',
+  'image/image18.jpg',
+  'image/image19.jpg',
+  'image/image20.jpg',
+  'image/image21.jpg',
+  'image/image22.jpg',
+  'image/image23.jpg',
+  'image/image24.jpg',
+  'image/image25.jpg',
+  'image/image26.jpg',
+  'image/image27.jpg',
+  'image/image28.jpg',
+  'image/image29.jpg',
+  'image/image30.jpg',
+  'image/image31.jpg',
+  'image/image32.jpg',
+  'image/image33.jpg',
+  'image/image34.jpg',
+  'image/image35.jpg'
 ];
 
 const textureLoader = new THREE.TextureLoader();
